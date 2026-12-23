@@ -159,9 +159,8 @@ const handleImageError = (e: Event) => {
   width: 100%;
   max-width: 500px;
   margin: 0 auto;
-  border-radius: 12px;
+  border-radius: var(--radius);
   overflow: hidden;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
 }
 
 .pitch-svg {
@@ -202,7 +201,7 @@ const handleImageError = (e: Event) => {
   border-radius: 50%;
   border: 2px solid white;
   object-fit: cover;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  box-shadow: none;
   background: #1a1a2e;
 }
 
@@ -218,7 +217,7 @@ const handleImageError = (e: Event) => {
   justify-content: center;
   font-weight: bold;
   font-size: 16px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  box-shadow: none;
 }
 
 .player-label {

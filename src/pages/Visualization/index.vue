@@ -137,7 +137,7 @@ const renderCharts = () => {
           name: matchData.value?.homeTeam?.name,
           type: 'bar',
           data: [matchData.value?.score?.fullTime?.home || 0, 0, 0, 0, 0, 0],
-          itemStyle: { color: '#18a058' }
+          itemStyle: { color: '#0b6b3a' }
         },
         {
           name: matchData.value?.awayTeam?.name,
@@ -169,7 +169,7 @@ const renderCharts = () => {
           type: 'line',
           data: homeGoals.map((g: any) => ({ value: g.time || 0, name: g.scorer?.name })),
           smooth: true,
-          itemStyle: { color: '#18a058' }
+          itemStyle: { color: '#0b6b3a' }
         },
         {
           name: matchData.value?.awayTeam?.name,
@@ -200,7 +200,7 @@ const renderCharts = () => {
           name: '进球',
           type: 'bar',
           data: topScorers.map((s: any) => s.numberOfGoals || 0),
-          itemStyle: { color: '#18a058' }
+          itemStyle: { color: '#0b6b3a' }
         }
       ]
     }
@@ -238,8 +238,8 @@ onMounted(async () => {
 
 .page-title {
   margin: 0;
-  font-size: 24px;
-  font-weight: 600;
+  font-size: 18px;
+  font-weight: 700;
   color: var(--text-primary);
 }
 
@@ -252,10 +252,9 @@ onMounted(async () => {
 }
 
 .score-display {
-  padding: 40px 20px;
-  border-radius: 12px;
+  padding: 24px 20px;
   text-align: center;
-  color: white;
+  color: var(--text-primary);
 }
 
 .team-score-section {
@@ -274,13 +273,13 @@ onMounted(async () => {
   }
 
   .team-name {
-    font-size: 20px;
+    font-size: 15px;
     font-weight: 600;
   }
 
   .score {
-    font-size: 48px;
-    font-weight: bold;
+    font-size: 36px;
+    font-weight: 700;
     margin-bottom: 16px;
   }
 }

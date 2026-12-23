@@ -1,13 +1,44 @@
 :root {
-  --primary-color: #18a058;
-  --text-color: #333;
-  --bg-color: #f5f5f5;
-  --border-color: #e0e0e0;
+  --primary-color: #0b6b3a;
+  --accent: #0b6b3a;
+  --live-color: #d0021b;
+  --positive: #0b6b3a;
+  --negative: #d0021b;
+  --text-color: #111827;
+  --text-primary: #111827;
+  --text-secondary: #6b7280;
+  --text-muted: #9ca3af;
+  --bg-color: #f3f4f6;
+  --bg-card: #ffffff;
+  --bg-secondary: #f3f4f6;
+  --bg-hover: #f6f7f9;
+  --bg-header: #f9fafb;
+  --border-color: #e5e7eb;
+  --border-light: #eef0f2;
+  --hover-shadow: transparent;
+  --scrollbar-thumb: #c9ced6;
+  --scrollbar-track: transparent;
+  --radius: 4px;
 }
 
 [data-theme='dark'] {
-  --primary-color: #2ecc71;
-  --text-color: #fff;
-  --bg-color: #1a1a1a;
-  --border-color: #333;
+  --primary-color: #3ddc84;
+  --accent: #3ddc84;
+  --live-color: #ff4d4f;
+  --positive: #3ddc84;
+  --negative: #ff4d4f;
+  --text-color: #e6e8eb;
+  --text-primary: #e6e8eb;
+  --text-secondary: #9aa4af;
+  --text-muted: #6f7a85;
+  --bg-color: #0f1419;
+  --bg-card: #161c22;
+  --bg-secondary: #1b222a;
+  --bg-hover: #1b222a;
+  --bg-header: #1a2129;
+  --border-color: #252d36;
+  --border-light: #202830;
+  --hover-shadow: transparent;
+  --scrollbar-thumb: #34404b;
+  --scrollbar-track: transparent;
 }

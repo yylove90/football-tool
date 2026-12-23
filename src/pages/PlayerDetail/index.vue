@@ -140,10 +140,10 @@ onMounted(async () => {
   align-items: center;
   gap: 24px;
   margin-bottom: 24px;
-  padding: 24px;
+  padding: 16px 20px;
   background: var(--bg-card);
-  border-radius: 12px;
-  box-shadow: 0 2px 8px var(--hover-shadow);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
 }
 
 .player-avatar-large {
@@ -152,21 +152,21 @@ onMounted(async () => {
     height: 120px;
     border-radius: 50%;
     object-fit: cover;
-    border: 4px solid var(--primary-color, #18a058);
+    border: 1px solid var(--border-color);
   }
 
   .avatar-placeholder {
     width: 120px;
     height: 120px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    background: var(--bg-secondary);
     color: white;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 48px;
     font-weight: bold;
-    border: 4px solid var(--primary-color, #18a058);
+    border: 1px solid var(--border-color);
   }
 }
 
@@ -175,7 +175,7 @@ onMounted(async () => {
 
   .player-name {
     margin: 0 0 8px 0;
-    font-size: 28px;
+    font-size: 20px;
     font-weight: 700;
     color: var(--text-primary);
   }
@@ -203,11 +203,11 @@ onMounted(async () => {
   gap: 12px;
   cursor: pointer;
   padding: 8px;
-  border-radius: 8px;
+  border-radius: var(--radius);
   transition: background 0.3s;
 
   &:hover {
-    background: var(--hover-shadow);
+    background: var(--bg-hover);
   }
 
   .team-crest {
@@ -226,7 +226,7 @@ onMounted(async () => {
 .market-value {
   font-size: 24px;
   font-weight: bold;
-  color: var(--primary-color, #18a058);
+  color: var(--accent);
 }
 
 .contract-info {

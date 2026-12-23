@@ -6,14 +6,14 @@
         bordered
         collapse-mode="width"
         :collapsed-width="64"
-        :width="220"
+        :width="200"
         :collapsed="collapsed"
         show-trigger
         @collapse="collapsed = true"
         @expand="collapsed = false"
       >
         <div class="logo-container" :class="{ collapsed }">
-          <n-icon :component="SoccerIcon" size="32" />
+          <n-icon :component="SoccerIcon" size="22" />
           <span v-if="!collapsed" class="logo-text">Football Tool</span>
         </div>
 
@@ -66,53 +66,47 @@ import {
   CalendarOutline as CalendarIcon
 } from '@vicons/ionicons5'
 
-const menuOptions = computed<MenuOption[]>(() => [
+type MenuGroup = { label: string; items: Array<{ label: string; key: string; icon: any }> }
+
+const menuGroups = computed<MenuGroup[]>(() => [
   {
-    label: t('menu.home'),
-    key: 'Home',
-    icon: renderIcon(HomeIcon)
+    label: t('menu.groupMatches'),
+    items: [
+      { label: t('menu.home'), key: 'Home', icon: renderIcon(HomeIcon) },
+      { label: t('menu.calendar'), key: 'Calendar', icon: renderIcon(CalendarIcon) },
+      { label: t('menu.recent'), key: 'RecentMatches', icon: renderIcon(TimeIcon) }
+    ]
   },
   {
-    label: t('menu.standings'),
-    key: 'Standings',
-    icon: renderIcon(StandingsIcon)
+    label: t('menu.groupData'),
+    items: [
+      { label: t('menu.standings'), key: 'Standings', icon: renderIcon(StandingsIcon) },
+      { label: t('menu.scorers'), key: 'Scorers', icon: renderIcon(TrophyIcon) },
+      { label: t('menu.visualization'), key: 'Visualization', icon: renderIcon(VisualIcon) }
+    ]
   },
   {
-    label: t('menu.scorers'),
-    key: 'Scorers',
-    icon: renderIcon(TrophyIcon)
-  },
-  {
-    label: t('menu.calendar'),
-    key: 'Calendar',
-    icon: renderIcon(CalendarIcon)
-  },
-  {
-    label: t('menu.recent'),
-    key: 'RecentMatches',
-    icon: renderIcon(TimeIcon)
-  },
-  {
-    label: t('menu.favorites'),
-    key: 'Favorites',
-    icon: renderIcon(FavoriteIcon)
-  },
-  {
-    label: t('menu.dreamTeam'),
-    key: 'DreamTeam',
-    icon: renderIcon(DreamTeamIcon)
-  },
-  {
-    label: t('menu.visualization'),
-    key: 'Visualization',
-    icon: renderIcon(VisualIcon)
-  },
-  {
-    label: t('menu.settings'),
-    key: 'Settings',
-    icon: renderIcon(SettingsIcon)
+    label: t('menu.groupMine'),
+    items: [
+      { label: t('menu.favorites'), key: 'Favorites', icon: renderIcon(FavoriteIcon) },
+      { label: t('menu.dreamTeam'), key: 'DreamTeam', icon: renderIcon(DreamTeamIcon) },
+      { label: t('menu.settings'), key: 'Settings', icon: renderIcon(SettingsIcon) }
+    ]
   }
 ])
+
+const menuOptions = computed<MenuOption[]>(() => {
+  const out: MenuOption[] = []
+  menuGroups.value.forEach((g, gi) => {
+    out.push({
+      type: 'group',
+      label: g.label,
+      key: `group-${gi}`,
+      children: g.items.map(it => ({ label: it.label, key: it.key, icon: it.icon }))
+    } as MenuOption)
+  })
+  return out
+})
 
 const handleMenuSelect = (key: string) => {
   router.push({ name: key })
@@ -129,16 +123,21 @@ const handleMenuSelect = (key: string) => {
 .logo-container {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 16px;
-  font-size: 18px;
-  font-weight: 600;
-  color: #18a058;
+  gap: 10px;
+  height: 48px;
+  padding: 0 16px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
   border-bottom: 1px solid var(--border-color);
+
+  .n-icon {
+    color: var(--accent);
+  }
 
   &.collapsed {
     justify-content: center;
-    padding: 16px 8px;
+    padding: 0 8px;
   }
 }
 
@@ -149,7 +148,55 @@ const handleMenuSelect = (key: string) => {
 
 .content {
   background: var(--bg-color);
-  padding: 20px;
+  padding: 0;
   overflow-y: auto;
+}
+
+:deep(.n-layout-sider) {
+  background: var(--bg-card);
+}
+
+:deep(.n-menu) {
+  padding-top: 4px;
+  font-size: 13px;
+}
+
+:deep(.n-menu-item-group-title) {
+  font-size: 11px !important;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text-muted) !important;
+  padding-top: 10px !important;
+  padding-bottom: 2px !important;
+}
+
+:deep(.n-menu-item) {
+  margin-top: 1px;
+}
+
+:deep(.n-menu-item-content) {
+  position: relative;
+  height: 34px;
+  padding-left: 16px !important;
+}
+
+:deep(.n-menu-item-content::before) {
+  left: 0 !important;
+  right: 0 !important;
+  border-radius: 0 !important;
+}
+
+:deep(.n-menu-item-content--selected::after) {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 6px;
+  bottom: 6px;
+  width: 3px;
+  background: var(--accent);
+}
+
+:deep(.n-menu-item-content--selected .n-menu-item-content-header) {
+  font-weight: 700;
 }
 </style>

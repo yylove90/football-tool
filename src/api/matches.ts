@@ -1,99 +1,46 @@
-import request from '@/utils/request'
+// Football data API facade. Backed by ESPN's public soccer API (see ./espn.ts),
+// which converts responses into the football-data.org v4 shapes used by the app.
+import {
+  espnGetMatches,
+  espnGetMatchById,
+  espnGetCompetitions,
+  espnGetCompetitionMatches,
+  espnGetCompetitionScorers,
+  espnGetTeamMatches,
+  espnSearchTeams,
+  espnGetCompetitionStandings,
+  espnGetTeamById,
+  espnGetPlayerById,
+  espnGetMatchesByDate
+} from './espn'
 
-export const getMatches = () => {
-  return request({
-    url: '/matches',
-    method: 'get'
-  })
+export const getMatches = () => espnGetMatches()
+
+export const getMatchById = (id: string | number) => espnGetMatchById(id)
+
+export const getCompetitions = () => espnGetCompetitions()
+
+export const getCompetitionMatches = (competitionId: number, dateFrom?: string, dateTo?: string) =>
+  espnGetCompetitionMatches(competitionId, dateFrom, dateTo)
+
+export const getCompetitionScorers = (competitionId: number) => espnGetCompetitionScorers(competitionId)
+
+export const getTeamMatches = (teamId: number) => espnGetTeamMatches(teamId)
+
+export const searchTeams = (keyword: string) => espnSearchTeams(keyword)
+
+export const getCompetitionTeams = async (competitionId: number) => {
+  const data = await espnGetCompetitionStandings(competitionId)
+  const table = data.standings[0]?.table || []
+  return { teams: table.map((r: any) => r.team) }
 }
 
-export const getMatchById = (id: string) => {
-  return request({
-    url: `/matches/${id}`,
-    method: 'get'
-  })
-}
+export const getCompetitionStandings = (competitionId: number) => espnGetCompetitionStandings(competitionId)
 
-export const getCompetitions = () => {
-  return request({
-    url: '/competitions',
-    method: 'get'
-  })
-}
+export const getTeamById = (teamId: number) => espnGetTeamById(teamId)
 
-export const getCompetitionMatches = (competitionId: number, dateFrom?: string, dateTo?: string) => {
-  const params: any = {}
-  if (dateFrom) params.dateFrom = dateFrom
-  if (dateTo) params.dateTo = dateTo
+export const getPlayerById = (playerId: number) => espnGetPlayerById(playerId)
 
-  return request({
-    url: `/competitions/${competitionId}/matches`,
-    method: 'get',
-    params
-  })
-}
+export const getMatchesByDate = (date: string) => espnGetMatchesByDate(date)
 
-export const getCompetitionScorers = (competitionId: number) => {
-  return request({
-    url: `/competitions/${competitionId}/scorers`,
-    method: 'get'
-  })
-}
-
-export const getTeamMatches = (teamId: number) => {
-  return request({
-    url: `/teams/${teamId}/matches`,
-    method: 'get'
-  })
-}
-
-export const searchTeams = (keyword: string) => {
-  return request({
-    url: '/teams',
-    method: 'get',
-    params: { name: keyword }
-  })
-}
-
-export const getCompetitionTeams = (competitionId: number) => {
-  return request({
-    url: `/competitions/${competitionId}/teams`,
-    method: 'get'
-  })
-}
-
-export const getCompetitionStandings = (competitionId: number) => {
-  return request({
-    url: `/competitions/${competitionId}/standings`,
-    method: 'get'
-  })
-}
-
-export const getTeamById = (teamId: number) => {
-  return request({
-    url: `/teams/${teamId}`,
-    method: 'get'
-  })
-}
-
-export const getPlayerById = (playerId: number) => {
-  return request({
-    url: `/players/${playerId}`,
-    method: 'get'
-  })
-}
-
-export const getMatchesByDate = (date: string) => {
-  return request({
-    url: '/matches',
-    method: 'get',
-    params: { dateFrom: date, dateTo: date }
-  })
-}
-
-export const getHead2Head = (matchId: number) => {
-  return request({
-    url: `/matches/${matchId}`,
-    method: 'get'
-  })
-}
+export const getHead2Head = (matchId: number) => espnGetMatchById(matchId)

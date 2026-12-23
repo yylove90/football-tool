@@ -128,9 +128,9 @@
             </div>
             <div class="match-info">
               <span class="date">{{ formatDate(match.utcDate) }}</span>
-              <n-tag :type="getStatusType(match.status)" size="tiny">
+              <span class="status-text" :class="{ 'is-live': ['IN_PLAY', 'PAUSED', 'LIVE'].includes(match.status), 'is-finished': match.status === 'FINISHED' }">
                 {{ getStatusText(match.status) }}
-              </n-tag>
+              </span>
             </div>
           </div>
         </div>
@@ -175,17 +175,6 @@ const calculateAge = (dateOfBirth: string) => {
 
 const formatDate = (dateString: string) => {
   return new Date(dateString).toLocaleDateString('zh-CN')
-}
-
-const getStatusType = (status: string) => {
-  switch (status) {
-    case 'FINISHED': return 'success'
-    case 'IN_PLAY':
-    case 'PAUSED': return 'warning'
-    case 'SCHEDULED':
-    case 'TIMED': return 'default'
-    default: return 'info'
-  }
 }
 
 const getStatusText = (status: string) => {
@@ -270,16 +259,16 @@ onMounted(async () => {
   align-items: center;
   gap: 24px;
   margin-bottom: 24px;
-  padding: 24px;
+  padding: 16px 20px;
   background: var(--bg-card);
-  border-radius: 12px;
-  box-shadow: 0 2px 8px var(--hover-shadow);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
 }
 
 .team-badge {
   .crest-large {
-    width: 120px;
-    height: 120px;
+    width: 72px;
+    height: 72px;
     object-fit: contain;
   }
 }
@@ -289,7 +278,7 @@ onMounted(async () => {
 
   .team-name {
     margin: 0 0 12px 0;
-    font-size: 28px;
+    font-size: 20px;
     font-weight: 700;
     color: var(--text-primary);
   }
@@ -330,7 +319,7 @@ onMounted(async () => {
   gap: 8px;
   padding: 8px 12px;
   background: var(--bg-secondary);
-  border-radius: 8px;
+  border-radius: var(--radius);
 
   .comp-emblem {
     width: 24px;
@@ -355,12 +344,12 @@ onMounted(async () => {
   align-items: center;
   gap: 12px;
   padding: 10px;
-  border-radius: 8px;
+  border-radius: var(--radius);
   cursor: pointer;
   transition: background 0.3s;
 
   &:hover {
-    background: var(--hover-shadow);
+    background: var(--bg-hover);
   }
 
   .player-photo {
@@ -376,8 +365,8 @@ onMounted(async () => {
     width: 36px;
     height: 36px;
     border-radius: 50%;
-    background: var(--primary-color, #18a058);
-    color: white;
+    background: var(--bg-secondary);
+    color: var(--text-secondary);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -409,13 +398,13 @@ onMounted(async () => {
 .match-item {
   padding: 12px;
   background: var(--bg-secondary);
-  border-radius: 8px;
+  border-radius: var(--radius);
   cursor: pointer;
   transition: all 0.3s;
 
   &:hover {
-    background: var(--hover-shadow);
-    transform: translateX(4px);
+    background: var(--bg-hover);
+    
   }
 
   .match-teams {
@@ -435,7 +424,7 @@ onMounted(async () => {
       }
 
       &.winner {
-        color: var(--primary-color, #18a058);
+        color: var(--accent);
       }
     }
 
@@ -490,7 +479,7 @@ onMounted(async () => {
     height: 80px;
     border-radius: 50%;
     object-fit: cover;
-    border: 3px solid var(--primary-color, #18a058);
+    border: 3px solid var(--accent);
   }
 
   .player-modal-avatar {
@@ -504,7 +493,7 @@ onMounted(async () => {
     justify-content: center;
     font-size: 32px;
     font-weight: bold;
-    border: 3px solid var(--primary-color, #18a058);
+    border: 3px solid var(--accent);
   }
 
   .player-modal-info {

@@ -39,44 +39,69 @@ watchEffect(() => {
   i18n.global.locale.value = appStore.language as 'zh' | 'en'
 })
 
-const themeOverrides = {
-  common: {
-    primaryColor: '#18a058',
-    primaryColorHover: '#2ecc71',
-    primaryColorPressed: '#16a34a'
+const themeOverrides = computed(() => {
+  const dark = isDark.value
+  const accent = dark ? '#3ddc84' : '#0b6b3a'
+  const accentHover = dark ? '#5ee69a' : '#0e7f46'
+  const border = dark ? '#252d36' : '#e5e7eb'
+  const panel = dark ? '#161c22' : '#ffffff'
+  const text1 = dark ? '#e6e8eb' : '#111827'
+  const text2 = dark ? '#9aa4af' : '#6b7280'
+  const text3 = dark ? '#6f7a85' : '#9ca3af'
+  return {
+    common: {
+      primaryColor: accent,
+      primaryColorHover: accentHover,
+      primaryColorPressed: accent,
+      primaryColorSuppl: accentHover,
+      borderRadius: '4px',
+      borderRadiusSmall: '3px',
+      borderColor: border,
+      dividerColor: border,
+      textColorBase: text1,
+      textColor1: text1,
+      textColor2: text1,
+      textColor3: text2,
+      placeholderColor: text3,
+      bodyColor: dark ? '#0f1419' : '#f3f4f6',
+      cardColor: panel,
+      modalColor: panel,
+      popoverColor: panel,
+      tableColor: panel,
+      tableHeaderColor: dark ? '#1a2129' : '#f9fafb',
+      hoverColor: dark ? '#1b222a' : '#f6f7f9',
+      fontSize: '14px',
+      fontSizeMedium: '13px'
+    },
+    Card: {
+      borderRadius: '4px',
+      borderColor: border,
+      color: panel
+    },
+    DataTable: {
+      borderRadius: '4px',
+      borderColor: border,
+      thColor: dark ? '#1a2129' : '#f9fafb',
+      tdColor: panel,
+      tdColorHover: dark ? '#1b222a' : '#f6f7f9',
+      thTextColor: text2
+    },
+    Menu: {
+      itemColorActive: 'transparent',
+      itemColorActiveHover: 'transparent',
+      itemColorActiveCollapsed: 'transparent',
+      itemTextColorActive: text1,
+      itemTextColorActiveHover: text1,
+      itemIconColorActive: accent,
+      itemIconColorActiveHover: accent,
+      itemTextColor: text2,
+      itemIconColor: text2
+    }
   }
-}
+})
 </script>
 
 <style>
-:root {
-  --bg-color: #f5f5f5;
-  --bg-card: #fff;
-  --bg-secondary: #f0f0f0;
-  --text-primary: #333;
-  --text-secondary: #666;
-  --text-muted: #999;
-  --border-color: #e0e0e0;
-  --border-light: #f0f0f0;
-  --hover-shadow: rgba(24, 160, 88, 0.2);
-  --scrollbar-thumb: #c1c1c1;
-  --scrollbar-track: transparent;
-}
-
-[data-theme="dark"] {
-  --bg-color: #18181c;
-  --bg-card: #2a2a2e;
-  --bg-secondary: #222226;
-  --text-primary: #e0e0e0;
-  --text-secondary: #a0a0a0;
-  --text-muted: #707070;
-  --border-color: #3a3a3e;
-  --border-light: #333336;
-  --hover-shadow: rgba(24, 160, 88, 0.3);
-  --scrollbar-thumb: #4a4a4e;
-  --scrollbar-track: #2a2a2e;
-}
-
 html, body, #app {
   height: 100%;
   margin: 0;
@@ -100,7 +125,7 @@ html, body, #app {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #18a058;
+  background: var(--text-muted);
 }
 
 .fade-enter-active,
@@ -114,6 +139,7 @@ html, body, #app {
 }
 
 .grass-background {
-  background: linear-gradient(135deg, #1a7a3a 0%, #2d8f4e 50%, #1a7a3a 100%);
+  background: var(--bg-card);
+  color: var(--text-primary);
 }
 </style>

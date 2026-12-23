@@ -27,13 +27,7 @@
 
     <n-empty v-else-if="matchesStore.matches.length === 0" description="暂无比赛数据" />
 
-    <div v-else class="card-grid">
-      <match-card
-        v-for="match in matchesStore.matches"
-        :key="match.id"
-        :match="match"
-      />
-    </div>
+    <match-list v-else :matches="matchesStore.matches" />
   </div>
 </template>
 
@@ -41,7 +35,7 @@
 import { ref, computed, onMounted } from 'vue'
 import { useMatchesStore } from '@/stores/matches'
 import { NSelect, NDatePicker, NSpace, NSpin, NEmpty } from 'naive-ui'
-import MatchCard from '@/components/MatchCard/index.vue'
+import MatchList from '@/components/MatchList/index.vue'
 import { useI18n } from 'vue-i18n'
 
 const { t } = useI18n()
@@ -91,8 +85,8 @@ onMounted(async () => {
 
 .page-title {
   margin: 0;
-  font-size: 24px;
-  font-weight: 600;
+  font-size: 18px;
+  font-weight: 700;
   color: var(--text-primary);
 }
 
