@@ -11,9 +11,9 @@
           <template #icon><n-icon :component="ArrowBackIcon" /></template>
           {{ t('common.back') }}
         </n-button>
-        <n-tag :type="getStatusType(match.status)" size="small">
+        <span class="status-text" :class="{ 'is-live': ['IN_PLAY', 'PAUSED', 'LIVE'].includes(match.status), 'is-finished': match.status === 'FINISHED' }">
           {{ getStatusText(match.status) }}
-        </n-tag>
+        </span>
       </div>
 
       <!-- Score Section -->
@@ -89,9 +89,15 @@
       <n-card v-if="match.statistics" :title="t('common.statistics')" class="detail-card">
         <div class="stats-grid">
           <div v-for="stat in match.statistics" :key="stat.name" class="stat-row">
-            <div class="stat-home">{{ stat.home || '-' }}</div>
-            <div class="stat-name">{{ stat.name }}</div>
-            <div class="stat-away">{{ stat.away || '-' }}</div>
+            <div class="stat-line">
+              <div class="stat-home">{{ stat.home ?? '-' }}</div>
+              <div class="stat-name">{{ stat.name }}</div>
+              <div class="stat-away">{{ stat.away ?? '-' }}</div>
+            </div>
+            <div class="stat-bars">
+              <div class="stat-bar home"><span :style="{ width: statShare(stat.home, stat.away) + '%' }"></span></div>
+              <div class="stat-bar away"><span :style="{ width: statShare(stat.away, stat.home) + '%' }"></span></div>
+            </div>
           </div>
         </div>
       </n-card>
@@ -133,7 +139,7 @@
 import { ref, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { getMatchById } from '@/api/matches'
-import { NCard, NButton, NIcon, NSpin, NEmpty, NTag, NDescriptions, NDescriptionsItem } from 'naive-ui'
+import { NCard, NButton, NIcon, NSpin, NEmpty, NDescriptions, NDescriptionsItem } from 'naive-ui'
 import { ArrowBackOutline as ArrowBackIcon } from '@vicons/ionicons5'
 import { useI18n } from 'vue-i18n'
 
@@ -153,17 +159,6 @@ const formatDate = (dateString: string) => {
   })
 }
 
-const getStatusType = (status: string) => {
-  switch (status) {
-    case 'FINISHED': return 'success'
-    case 'IN_PLAY':
-    case 'PAUSED': return 'warning'
-    case 'SCHEDULED':
-    case 'TIMED': return 'default'
-    default: return 'info'
-  }
-}
-
 const getStatusText = (status: string) => {
   switch (status) {
     case 'FINISHED': return t('common.finished')
@@ -173,6 +168,15 @@ const getStatusText = (status: string) => {
     case 'TIMED': return t('common.timed')
     default: return status
   }
+}
+
+const statShare = (value: any, other: any) => {
+  const a = parseFloat(String(value ?? '').replace('%', ''))
+  const b = parseFloat(String(other ?? '').replace('%', ''))
+  if (!Number.isFinite(a)) return 0
+  const total = a + (Number.isFinite(b) ? b : 0)
+  if (total <= 0) return 0
+  return Math.round((a / total) * 100)
 }
 
 const goBack = () => {
@@ -199,13 +203,14 @@ onMounted(async () => {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 20px;
+  margin-bottom: 12px;
 }
 
 .score-section {
-  border-radius: 12px;
-  padding: 30px;
-  margin-bottom: 20px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-color);
+  padding: 20px 24px;
+  margin-bottom: 12px;
 }
 
 .score-content {
@@ -219,16 +224,16 @@ onMounted(async () => {
   text-align: center;
 
   .team-crest {
-    width: 80px;
-    height: 80px;
+    width: 56px;
+    height: 56px;
     object-fit: contain;
-    margin-bottom: 12px;
+    margin-bottom: 8px;
   }
 
   .team-name {
-    font-size: 18px;
+    font-size: 15px;
     font-weight: 600;
-    color: white;
+    color: var(--text-primary);
   }
 }
 
@@ -237,14 +242,15 @@ onMounted(async () => {
   padding: 0 20px;
 
   .score {
-    font-size: 48px;
-    font-weight: bold;
-    color: white;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
   }
 
   .half-time {
-    font-size: 14px;
-    color: rgba(255, 255, 255, 0.8);
+    font-size: 12px;
+    color: var(--text-secondary);
     margin-top: 8px;
   }
 }
@@ -281,11 +287,11 @@ onMounted(async () => {
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background: var(--primary-color, #18a058);
-  border: 2px solid white;
+  background: var(--accent);
+  border: 2px solid var(--bg-card);
 
   &.away {
-    background: #e74c3c;
+    background: var(--text-muted);
   }
 
   &.substitution {
@@ -300,7 +306,7 @@ onMounted(async () => {
 
   .minute {
     font-weight: 600;
-    color: var(--primary-color, #18a058);
+    color: var(--accent);
     min-width: 30px;
   }
 
@@ -314,11 +320,11 @@ onMounted(async () => {
   }
 
   .player-out {
-    color: #e74c3c;
+    color: var(--negative);
   }
 
   .player-in {
-    color: #18a058;
+    color: var(--positive);
   }
 
   .arrow {
@@ -329,16 +335,50 @@ onMounted(async () => {
 .stats-grid {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 4px;
+}
+
+.stat-bars {
+  display: flex;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.stat-bar {
+  flex: 1;
+  height: 4px;
+  background: var(--bg-secondary);
+  border-radius: 2px;
+  overflow: hidden;
+  display: flex;
+
+  span {
+    display: block;
+    height: 100%;
+  }
+
+  &.home {
+    justify-content: flex-end;
+
+    span {
+      background: var(--accent);
+    }
+  }
+
+  &.away span {
+    background: var(--text-muted);
+  }
 }
 
 .stat-row {
+  padding: 4px 0 6px;
+}
+
+.stat-line {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 8px;
-  background: var(--bg-secondary, #f5f5f5);
-  border-radius: 6px;
+  font-size: 13px;
 
   .stat-home, .stat-away {
     width: 60px;
@@ -387,16 +427,16 @@ onMounted(async () => {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 8px;
-  background: var(--bg-secondary, #f5f5f5);
-  border-radius: 4px;
+  padding: 5px 4px;
+  border-bottom: 1px solid var(--border-light);
+  font-size: 13px;
 
   .jersey {
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    background: var(--primary-color, #18a058);
-    color: white;
+    width: 22px;
+    height: 22px;
+    border-radius: 3px;
+    background: var(--bg-secondary);
+    color: var(--text-secondary);
     display: flex;
     align-items: center;
     justify-content: center;

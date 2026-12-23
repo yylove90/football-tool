@@ -7,7 +7,7 @@
     <div v-else-if="match" class="match-stats">
       <n-card class="match-header-card">
         <div class="match-title">
-          <n-tag type="success" size="large">{{ match.competition?.name }}</n-tag>
+          <span class="match-comp">{{ match.competition?.name }}</span>
           <span class="match-date">{{ formatDate(match.utcDate) }}</span>
         </div>
 
@@ -18,7 +18,6 @@
           </div>
 
           <div class="vs-section">
-            <div class="vs-text">VS</div>
             <div class="match-status">{{ getStatusText(match.status) }}</div>
           </div>
 
@@ -44,9 +43,9 @@
             {{ match.venue || '未知' }}
           </n-descriptions-item>
           <n-descriptions-item label="比赛状态">
-            <n-tag :type="getStatusType(match.status)" size="small">
+            <span class="status-text" :class="{ 'is-live': ['IN_PLAY', 'PAUSED', 'LIVE'].includes(match.status), 'is-finished': match.status === 'FINISHED' }">
               {{ getStatusText(match.status) }}
-            </n-tag>
+            </span>
           </n-descriptions-item>
           <n-descriptions-item label="比赛阶段">
             {{ match.stage || '常规' }}
@@ -105,7 +104,7 @@
 import { computed, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import { useMatchesStore } from '@/stores/matches'
-import { NCard, NTag, NIcon, NSpin, NEmpty, NDescriptions, NDescriptionsItem } from 'naive-ui'
+import { NCard, NIcon, NSpin, NEmpty, NDescriptions, NDescriptionsItem } from 'naive-ui'
 import { TimeOutline as TimeIcon, LocationOutline as LocationIcon } from '@vicons/ionicons5'
 
 const route = useRoute()
@@ -143,19 +142,6 @@ const formatDate = (dateString: string) => {
     hour: '2-digit',
     minute: '2-digit'
   })
-}
-
-const getStatusType = (status: string) => {
-  switch (status) {
-    case 'FINISHED':
-      return 'success'
-    case 'IN_PLAY':
-      return 'warning'
-    case 'SCHEDULED':
-      return 'default'
-    default:
-      return 'info'
-  }
 }
 
 const getStatusText = (status: string) => {
@@ -212,16 +198,16 @@ onMounted(async () => {
   text-align: center;
 
   .team-name {
-    font-size: 20px;
+    font-size: 15px;
     font-weight: 600;
     margin-bottom: 12px;
     color: var(--text-primary);
   }
 
   .team-score {
-    font-size: 48px;
-    font-weight: bold;
-    color: #18a058;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--text-primary);
   }
 }
 
@@ -255,7 +241,6 @@ onMounted(async () => {
 .formation-display {
   display: flex;
   gap: 20px;
-  min-height: 400px;
 }
 
 .formation-section {
@@ -266,40 +251,39 @@ onMounted(async () => {
 
 .formation-title {
   text-align: center;
-  font-size: 16px;
+  font-size: 13px;
   font-weight: 600;
-  margin-bottom: 16px;
-  color: white;
+  margin: 8px 0;
+  color: var(--text-secondary);
 }
 
 .formation-grid {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 20px;
+  padding: 0;
   flex: 1;
 }
 
 .formation-divider {
   width: 2px;
-  background: rgba(255, 255, 255, 0.3);
+  background: var(--border-color);
+  width: 1px;
 }
 
 .player-node {
-  background: rgba(255, 255, 255, 0.9);
-  border-radius: 8px;
-  padding: 8px 12px;
+  padding: 6px 4px;
+  border-bottom: 1px solid var(--border-light);
   display: flex;
   align-items: center;
-  gap: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  gap: 10px;
+  font-size: 13px;
 
   .player-number {
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    background: #18a058;
-    color: white;
+    width: 22px;
+    height: 22px;
+    border-radius: 3px;
+    background: var(--bg-secondary);
+    color: var(--text-secondary);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -309,9 +293,8 @@ onMounted(async () => {
 
   .player-name {
     flex: 1;
-    font-size: 14px;
-    font-weight: 600;
-    color: #333;
+    font-size: 13px;
+    color: var(--text-primary);
   }
 
   .player-position {
@@ -321,7 +304,7 @@ onMounted(async () => {
 
   &.away {
     .player-number {
-      background: #e74c3c;
+      background: var(--bg-header);
     }
   }
 }
@@ -329,20 +312,19 @@ onMounted(async () => {
 .goals-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
 }
 
 .goal-item {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 12px;
-  background: var(--bg-color);
-  border-radius: 8px;
+  padding: 7px 4px;
+  border-bottom: 1px solid var(--border-light);
+  font-size: 13px;
 
   .goal-time {
     font-weight: bold;
-    color: #18a058;
+    color: var(--text-secondary);
     min-width: 40px;
   }
 

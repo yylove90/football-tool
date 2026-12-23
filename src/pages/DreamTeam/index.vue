@@ -332,8 +332,8 @@ const handleReset = () => {
 
 .page-title {
   margin: 0;
-  font-size: 24px;
-  font-weight: 600;
+  font-size: 18px;
+  font-weight: 700;
   color: var(--text-primary);
 }
 
@@ -377,12 +377,12 @@ const handleReset = () => {
   justify-content: center;
 
   &:hover {
-    transform: scale(1.1);
+
   }
 
   &.active {
     border-color: white;
-    box-shadow: 0 0 0 2px var(--primary-color, #18a058);
+    box-shadow: 0 0 0 2px var(--accent);
   }
 
   .check-icon {
@@ -397,12 +397,12 @@ const handleReset = () => {
   align-items: center;
   gap: 12px;
   padding: 8px;
-  border-radius: 8px;
+  border-radius: var(--radius);
   cursor: pointer;
   transition: background 0.3s;
 
   &:hover {
-    background: var(--hover-shadow);
+    background: var(--bg-hover);
   }
 }
 
@@ -456,7 +456,7 @@ const handleReset = () => {
   transition: background 0.3s;
 
   &:hover {
-    background: var(--hover-shadow);
+    background: var(--bg-hover);
   }
 
   &.empty {
@@ -466,7 +466,7 @@ const handleReset = () => {
   .player-index {
     font-size: 12px;
     font-weight: 600;
-    color: var(--primary-color, #18a058);
+    color: var(--accent);
     min-width: 28px;
   }
 
@@ -483,7 +483,7 @@ const handleReset = () => {
     width: 20px;
     height: 20px;
     border-radius: 50%;
-    background: #e74c3c;
+    background: var(--negative);
     color: white;
     display: flex;
     align-items: center;
@@ -529,12 +529,12 @@ const handleReset = () => {
   align-items: center;
   gap: 12px;
   padding: 10px;
-  border-radius: 8px;
+  border-radius: var(--radius);
   cursor: pointer;
   transition: background 0.3s;
 
   &:hover {
-    background: var(--hover-shadow);
+    background: var(--bg-hover);
   }
 }
 
@@ -591,7 +591,7 @@ const handleReset = () => {
   justify-content: center;
   padding: 12px;
   background: var(--border-light);
-  border-radius: 8px;
+  border-radius: var(--radius);
 }
 
 .preview-image {

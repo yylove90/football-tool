@@ -18,14 +18,7 @@
 
     <n-empty v-else-if="matchesStore.matches.length === 0" :description="t('common.noData')" />
 
-    <div v-else class="card-grid">
-      <match-card
-        v-for="match in matchesStore.matches"
-        :key="match.id"
-        :match="match"
-        @click="handleMatchClick"
-      />
-    </div>
+    <match-list v-else :matches="matchesStore.matches" @click="handleMatchClick" />
 
     <n-modal v-model:show="showModal" preset="card" style="width: 600px;" :title="t('page.matchDetail')">
       <template v-if="selectedMatch">
@@ -48,9 +41,9 @@
 
           <n-descriptions :column="1" label-placement="left" bordered>
             <n-descriptions-item :label="t('common.status')">
-              <n-tag :type="getStatusType(selectedMatch.status)" size="small">
+              <span class="status-text" :class="{ 'is-live': ['IN_PLAY', 'PAUSED', 'LIVE'].includes(selectedMatch.status), 'is-finished': selectedMatch.status === 'FINISHED' }">
                 {{ getStatusText(selectedMatch.status) }}
-              </n-tag>
+              </span>
             </n-descriptions-item>
             <n-descriptions-item :label="t('common.matchDate')">
               {{ formatDateFull(selectedMatch.utcDate) }}
@@ -74,8 +67,8 @@
 <script setup lang="ts">
 import { ref, onMounted, computed } from 'vue'
 import { useMatchesStore } from '@/stores/matches'
-import MatchCard from '@/components/MatchCard/index.vue'
-import { NSelect, NSpin, NEmpty, NModal, NDivider, NDescriptions, NDescriptionsItem, NTag } from 'naive-ui'
+import MatchList from '@/components/MatchList/index.vue'
+import { NSelect, NSpin, NEmpty, NModal, NDivider, NDescriptions, NDescriptionsItem } from 'naive-ui'
 import { useI18n } from 'vue-i18n'
 
 const { t } = useI18n()
@@ -115,17 +108,6 @@ const formatDateFull = (dateString: string) => {
   })
 }
 
-const getStatusType = (status: string) => {
-  switch (status) {
-    case 'FINISHED': return 'success'
-    case 'IN_PLAY':
-    case 'PAUSED': return 'warning'
-    case 'SCHEDULED':
-    case 'TIMED': return 'default'
-    default: return 'info'
-  }
-}
-
 const getStatusText = (status: string) => {
   switch (status) {
     case 'FINISHED': return t('common.finished')
@@ -155,8 +137,8 @@ onMounted(async () => {
 
 .page-title {
   margin: 0;
-  font-size: 24px;
-  font-weight: 600;
+  font-size: 18px;
+  font-weight: 700;
   color: var(--text-primary);
 }
 

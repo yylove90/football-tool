@@ -62,9 +62,9 @@ const columns: DataTableColumns<any> = [
     title: '球员',
     key: 'player',
     render: (row) => {
-      return h('div', { class: 'player-cell' }, [
-        h('span', { class: 'player-name' }, row.player?.name || '未知'),
-        h('span', { class: 'player-team' }, row.team?.name || '')
+      return h('div', { class: 'player-cell', style: 'display: flex; flex-direction: column; line-height: 1.3;' }, [
+        h('span', { class: 'player-name', style: 'display: block; font-weight: 600;' }, row.player?.name || '未知'),
+        h('span', { class: 'player-team', style: 'display: block; font-size: 12px; color: var(--text-muted);' }, row.team?.name || '')
       ])
     }
   },
@@ -73,7 +73,7 @@ const columns: DataTableColumns<any> = [
     key: 'team',
     render: (row) => {
       return h('div', { style: 'display: flex; align-items: center; gap: 8px;' }, [
-        row.team?.crest ? h('img', { src: row.team.crest, style: 'width: 24px; height: 24px; object-fit: contain;' }) : null,
+        row.team?.crest ? h('img', { src: row.team.crest, style: 'width: 18px; height: 18px; object-fit: contain;' }) : null,
         h('span', null, row.team?.name || '未知')
       ])
     }
@@ -126,13 +126,17 @@ onMounted(async () => {
 
 .page-title {
   margin: 0;
-  font-size: 24px;
-  font-weight: 600;
+  font-size: 18px;
+  font-weight: 700;
   color: var(--text-primary);
 }
 
 .scorers-card {
-  margin-top: 16px;
+  margin-top: 0;
+}
+
+.scorers-card :deep(.n-card__content) {
+  padding: 0 !important;
 }
 
 .player-cell {
@@ -146,15 +150,20 @@ onMounted(async () => {
   }
 
   .player-team {
+    display: block;
     font-size: 12px;
     color: var(--text-muted);
+  }
+
+  .player-name {
+    display: block;
   }
 }
 
 .goals-count {
   font-weight: bold;
-  color: #18a058;
-  font-size: 18px;
+  color: var(--text-primary);
+  font-size: 14px;
 }
 
 .loading-container {

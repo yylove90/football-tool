@@ -133,8 +133,8 @@ const handleSearch = async (value: string) => {
 <style scoped lang="scss">
 .page-title {
   margin: 0 0 20px 0;
-  font-size: 24px;
-  font-weight: 600;
+  font-size: 18px;
+  font-weight: 700;
   color: var(--text-primary);
 }
 
@@ -145,7 +145,7 @@ const handleSearch = async (value: string) => {
 .search-results {
   margin-top: 12px;
   border: 1px solid var(--border-color);
-  border-radius: 8px;
+  border-radius: var(--radius);
   max-height: 300px;
   overflow-y: auto;
 }
@@ -162,7 +162,7 @@ const handleSearch = async (value: string) => {
   }
 
   &:hover {
-    background: var(--hover-shadow);
+    background: var(--bg-hover);
   }
 }
 
@@ -202,11 +202,12 @@ const handleSearch = async (value: string) => {
   justify-content: space-between;
   padding: 12px;
   border: 1px solid var(--border-color);
-  border-radius: 8px;
+  border-radius: var(--radius);
   transition: all 0.3s;
 
   &:hover {
-    border-color: #18a058;
+    border-color: var(--border-color);
+    background: var(--bg-hover);
   }
 
   .team-crest {

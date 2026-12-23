@@ -20,7 +20,7 @@
         :columns="columns"
         :data="standingsStore.standings"
         :bordered="false"
-        striped
+        size="small"
         :row-props="rowProps"
       />
     </n-card>
@@ -33,7 +33,7 @@
 import { ref, computed, onMounted, h } from 'vue'
 import { useMatchesStore } from '@/stores/matches'
 import { useStandingsStore } from '@/stores/standings'
-import { NCard, NSelect, NSpin, NEmpty, NTag } from 'naive-ui'
+import { NCard, NSelect, NSpin, NEmpty } from 'naive-ui'
 import type { DataTableColumns } from 'naive-ui'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
@@ -58,10 +58,8 @@ const columns: DataTableColumns<any> = [
     key: 'position',
     width: 50,
     render: (row) => {
-      let color = 'default'
-      if (row.position <= 4) color = 'success'
-      else if (row.position >= 18) color = 'error'
-      return h(NTag, { type: color as any, size: 'small', round: true }, { default: () => row.position })
+      const zone = row.position <= 4 ? 'zone-top' : row.position >= 18 ? 'zone-bottom' : ''
+      return h('span', { class: ['rank-cell', zone] }, String(row.position))
     }
   },
   {
@@ -69,8 +67,8 @@ const columns: DataTableColumns<any> = [
     key: 'name',
     render: (row) => {
       return h('div', { style: 'display: flex; align-items: center; gap: 8px;' }, [
-        row.crest ? h('img', { src: row.crest, style: 'width: 24px; height: 24px; object-fit: contain;' }) : null,
-        h('span', { style: 'font-weight: 600;' }, row.shortName || row.name)
+        row.crest ? h('img', { src: row.crest, style: 'width: 18px; height: 18px; object-fit: contain;' }) : null,
+        h('span', { style: 'font-weight: 500;' }, row.shortName || row.name)
       ])
     }
   },
@@ -117,7 +115,7 @@ const columns: DataTableColumns<any> = [
     align: 'center',
     render: (row) => {
       const diff = row.goalDifference
-      const color = diff > 0 ? '#18a058' : diff < 0 ? '#e74c3c' : 'inherit'
+      const color = diff > 0 ? 'var(--positive)' : diff < 0 ? 'var(--negative)' : 'inherit'
       return h('span', { style: { color, fontWeight: '600' } }, diff > 0 ? `+${diff}` : diff)
     }
   },
@@ -126,7 +124,7 @@ const columns: DataTableColumns<any> = [
     key: 'points',
     width: 60,
     align: 'center',
-    render: (row) => h('span', { style: 'font-weight: bold; font-size: 16px;' }, row.points)
+    render: (row) => h('span', { style: 'font-weight: 700;' }, row.points)
   },
   {
     title: t('common.form'),
@@ -138,12 +136,12 @@ const columns: DataTableColumns<any> = [
       return h('div', { style: 'display: flex; gap: 2px;' },
         results.slice(-5).map((r: string, i: number) => {
           let color = '#999'
-          if (r === 'W') color = '#18a058'
+          if (r === 'W') color = '#0b6b3a'
           else if (r === 'D') color = '#f0ad4e'
           else if (r === 'L') color = '#e74c3c'
           return h('div', {
             key: i,
-            style: `width: 16px; height: 16px; border-radius: 3px; background: ${color}; color: white; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: bold;`
+            style: `width: 16px; height: 16px; border-radius: 2px; background: ${color}; color: white; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: bold;`
           }, r)
         })
       )
@@ -194,13 +192,36 @@ onMounted(async () => {
 
 .page-title {
   margin: 0;
-  font-size: 24px;
-  font-weight: 600;
+  font-size: 18px;
+  font-weight: 700;
   color: var(--text-primary);
 }
 
 .standings-card {
-  margin-top: 16px;
+  margin-top: 0;
+}
+
+.standings-card :deep(.n-card__content) {
+  padding: 0 !important;
+}
+
+:deep(.rank-cell) {
+  display: inline-block;
+  min-width: 22px;
+  padding-left: 6px;
+  border-left: 3px solid transparent;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+:deep(.rank-cell.zone-top) {
+  border-left-color: var(--accent);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+:deep(.rank-cell.zone-bottom) {
+  border-left-color: var(--live-color);
 }
 
 .loading-container {

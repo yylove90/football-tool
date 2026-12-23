@@ -3,6 +3,9 @@ import { createI18n } from 'vue-i18n'
 const messages = {
   zh: {
     menu: {
+      groupMatches: '比赛',
+      groupData: '数据',
+      groupMine: '我的',
       home: '比赛信息',
       standings: '联赛积分榜',
       scorers: '射手榜',
@@ -113,6 +116,9 @@ const messages = {
   },
   en: {
     menu: {
+      groupMatches: 'Matches',
+      groupData: 'Data',
+      groupMine: 'My',
       home: 'Matches',
       standings: 'Standings',
       scorers: 'Scorers',
